@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>eFootball Tournament zaki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="zaki.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --primary-green: #00ff88;
+            --primary-cyan: #00d4ff;
+            --dark-bg: #0a0a0a;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        html {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--dark-bg);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            padding: 1rem;
+        }
+
+        .landing-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('riyad_mahrez.png') center center/cover no-repeat;
+            z-index: 1;
+        }
+
+        .landing-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                180deg,
+                rgba(0, 0, 0, 0.7) 0%,
+                rgba(0, 0, 0, 0.85) 50%,
+                rgba(0, 0, 0, 0.95) 100%
+            );
+            z-index: 2;
+        }
+
+        .landing-content {
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 1rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .logo-section {
+            margin-bottom: 1rem;
+        }
+
+        .logo-subtitle {
+            color: var(--primary-green);
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-title {
+            font-size: clamp(2.5rem, 12vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .title-efootball {
+            background: linear-gradient(90deg, var(--primary-green) 0%, var(--primary-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title-tournament {
+            color: white;
+            font-size: clamp(1.2rem, 5vw, 2.5rem);
+            font-weight: 700;
+            letter-spacing: 4px;
+        }
+
+        .landing-description {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+            padding: 0 0.5rem;
+        }
+
+        .landing-description.sub {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .landing-buttons {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 0.875rem 1.5rem;
+            border-radius: 8px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            touch-action: manipulation;
+        }
+
+        .btn-primary {
+            background: var(--primary-green);
+            color: #000;
+        }
+
+        .btn-primary:hover, .btn-primary:active {
+            background: #00cc6a;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-outline:hover, .btn-outline:active {
+            background: var(--primary-green);
+            color: #000;
+        }
+
+        .stats-section {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, var(--primary-green) 0%, var(--primary-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator i {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 1000;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 20px 20px 0 0;
+            padding: 1.5rem;
+            max-width: 100%;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            border-bottom: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(100%); }
+            to { transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+            padding: 0.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .image-upload-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .image-upload-container input[type="file"] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .image-preview {
+            width: 100%;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed var(--glass-border);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.5);
+            gap: 0.5rem;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .image-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .btn-full {
+            width: 100%;
+        }
+
+        .account-type {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        .radio-label input {
+            display: none;
+        }
+
+        .radio-custom {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--glass-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .radio-label input:checked + .radio-custom {
+            border-color: var(--primary-green);
+        }
+
+        .radio-label input:checked + .radio-custom::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: var(--primary-green);
+            border-radius: 50%;
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+            min-height: 100vh;
+            background: var(--dark-bg);
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.1rem;
+            font-weight: 900;
+        }
+
+        .nav-brand .brand-efootball {
+            color: var(--primary-green);
+        }
+
+        .nav-brand .brand-tournament {
+            color: white;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .user-name-display {
+            display: none;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--primary-green);
+        }
+
+        .btn-logout {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-bell {
+            position: relative;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            transition: color 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notification-bell:hover {
+            color: var(--primary-green);
+        }
+
+        .notification-bell i {
+            font-size: 1.1rem;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: #ff4444;
+            color: white;
+            font-size: 0.65rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .notification-panel {
+            position: fixed;
+            top: 60px;
+            left: 0.5rem;
+            right: 0.5rem;
+            width: auto;
+            max-height: 400px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            overflow: hidden;
+            display: none;
+            z-index: 200;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .notification-panel.active {
+            display: block;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .notification-header {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .notification-header h3 {
+            color: var(--primary-green);
+            font-size: 0.95rem;
+        }
+
+        .notification-list {
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .notification-item {
+            padding: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: background 0.3s;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .notification-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .notification-item.unread {
+            border-right: 3px solid var(--primary-green);
+        }
+
+        .notification-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(0, 255, 136, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-green);
+            flex-shrink: 0;
+            font-size: 0.9rem;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+
+        .notification-text {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+            line-height: 1.4;
+        }
+
+        .notification-time {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+        }
+
+        /* App Container */
+        .app-container {
+            display: flex;
+            min-height: calc(100vh - 60px);
+        }
+
+        /* Sidebar - Mobile Bottom Nav */
+        .sidebar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid var(--glass-border);
+            padding: 0.5rem;
+            z-index: 90;
+            display: none;
+        }
+
+        .sidebar.active {
+            display: block;
+        }
+
+        .sidebar-header {
+            display: none;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        .sidebar-menu li {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            color: rgba(255, 255, 255, 0.6);
+            transition: all 0.3s;
+            font-size: 0.7rem;
+            flex: 1;
+            text-align: center;
+        }
+
+        .sidebar-menu li i {
+            font-size: 1.1rem;
+        }
+
+        .sidebar-menu li:hover,
+        .sidebar-menu li.active {
+            color: var(--primary-green);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            padding: 1rem;
+            padding-bottom: 80px;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+        }
+
+        .section-header h2 {
+            color: var(--primary-green);
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* Posts */
+        .posts-container {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .post-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .post-image {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .post-content {
+            padding: 1rem;
+        }
+
+        .post-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .post-author-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-author-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .post-time {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.75rem;
+        }
+
+        .post-caption {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 0.75rem;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .post-actions {
+            display: flex;
+            gap: 1.5rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .post-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            font-size: 0.9rem;
+            padding: 0.25rem 0;
+        }
+
+        .post-action:hover {
+            color: var(--primary-green);
+        }
+
+        .post-action.liked {
+            color: #ff4444;
+        }
+
+        .post-action.liked i {
+            animation: heartBeat 0.3s ease;
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+        }
+
+        /* Comments Section */
+        .comments-section {
+            margin-top: 0.75rem;
+            padding-top: 0.75rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .comments-toggle {
+            color: var(--primary-green);
+            cursor: pointer;
+            font-size: 0.85rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .comments-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 0.75rem;
+        }
+
+        .comment-item {
+            display: flex;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            margin-bottom: 0.5rem;
+        }
+
+        .comment-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .comment-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .comment-author {
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: var(--primary-green);
+        }
+
+        .comment-text {
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            margin-top: 0.25rem;
+            line-height: 1.4;
+            word-wrap: break-word;
+        }
+
+        .comment-time {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.7rem;
+            margin-top: 0.25rem;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 0.625rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .comment-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .btn-comment {
+            padding: 0.625rem 1.25rem;
+            background: var(--primary-green);
+            border: none;
+            border-radius: 20px;
+            color: #000;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Participants Grid */
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0.75rem;
+        }
+
+        .participant-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        .participant-card img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 0.5rem;
+            border: 2px solid var(--primary-green);
+        }
+
+        .participant-card h4 {
+            color: white;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+            word-break: break-word;
+        }
+
+        .participant-card span {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.8rem;
+        }
+
+        /* Draw Section */
+        .draw-container {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .draw-box {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1.5rem;
+        }
+
+        .draw-visual {
+            position: relative;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .draw-ball {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-cyan) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: #000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .draw-ball.spinning {
+            animation: spin 0.5s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .draw-controls {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-draw {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--primary-cyan) 100%);
+            color: #000;
+        }
+
+        .btn-reset {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Matches List */
+        .matches-list {
+            display: grid;
+            gap: 0.75rem;
+        }
+
+        .match-card {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 12px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            border: 1px solid var(--glass-border);
+        }
+
+        .match-players {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .match-player {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .match-player img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .match-player span {
+            font-size: 0.8rem;
+            text-align: center;
+            word-break: break-word;
+        }
+
+        .vs {
+            color: var(--primary-green);
+            font-weight: 900;
+            font-size: 1rem;
+        }
+
+        /* Live Stream Section */
+        .stream-container {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--glass-border);
+        }
+
+        .stream-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background: rgba(255, 0, 0, 0.1);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .live-badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #ff4444;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #ff4444;
+            border-radius: 50%;
+            animation: livePulse 1s infinite;
+        }
+
+        @keyframes livePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .stream-video {
+            width: 100%;
+            aspect-ratio: 16/9;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .stream-video iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .stream-placeholder {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 1rem;
+        }
+
+        .stream-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            color: var(--primary-green);
+        }
+
+        .stream-controls {
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .stream-input {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            color: white;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.9rem;
+        }
+
+        .stream-input:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .stream-controls .btn {
+            width: 100%;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .empty-state i {
+            font-size: 2.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .empty-state p {
+            font-size: 0.9rem;
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            width: 90%;
+            max-width: 400px;
+        }
+
+        .toast {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-right: 4px solid var(--primary-green);
+            padding: 1rem 1.25rem;
+            border-radius: 10px;
+            color: white;
+            animation: slideUpToast 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            font-size: 0.9rem;
+            text-align: center;
+        }
+
+        @keyframes slideUpToast {
+            from {
+                transform: translateY(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Push Notification Permission Banner */
+        .notification-permission-banner {
+            position: fixed;
+            top: 70px;
+            left: 0.5rem;
+            right: 0.5rem;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border: 1px solid var(--primary-green);
+            border-radius: 12px;
+            padding: 1rem;
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 150;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .notification-permission-banner.active {
+            display: flex;
+        }
+
+        .notification-permission-banner i {
+            color: var(--primary-green);
+            font-size: 1.25rem;
+        }
+
+        .notification-permission-banner button {
+            background: var(--primary-green);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            color: #000;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Badge */
+        .badge {
+            background: var(--primary-green);
+            color: #000;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Tablet and Desktop */
+        @media (min-width: 768px) {
+            html {
+                font-size: 18px;
+            }
+
+            .landing-content {
+                padding: 2rem;
+            }
+
+            .landing-buttons {
+                flex-direction: row;
+            }
+
+            .btn {
+                padding: 1rem 2.5rem;
+                font-size: 1rem;
+            }
+
+            .modal {
+                align-items: center;
+                padding: 1rem;
+            }
+
+            .modal-content {
+                border-radius: 16px;
+                max-width: 450px;
+                animation: fadeIn 0.3s ease;
+            }
+
+            .navbar {
+                padding: 1rem 2rem;
+            }
+
+            .nav-brand {
+                font-size: 1.5rem;
+            }
+
+            .user-name-display {
+                display: block;
+            }
+
+            .user-avatar {
+                width: 40px;
+                height: 40px;
+            }
+
+            .sidebar {
+                position: static;
+                width: 250px;
+                display: block !important;
+                border-top: none;
+                border-left: 1px solid var(--glass-border);
+                padding: 1.5rem;
+            }
+
+            .sidebar-header {
+                display: flex;
+            }
+
+            .sidebar-menu {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .sidebar-menu li {
+                flex-direction: row;
+                font-size: 0.95rem;
+                padding: 0.75rem 1rem;
+            }
+
+            .sidebar-menu li i {
+                font-size: 1rem;
+            }
+
+            .content-area {
+                padding: 2rem;
+                padding-bottom: 2rem;
+            }
+
+            .participants-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .match-card {
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .match-players {
+                justify-content: flex-start;
+                gap: 1rem;
+            }
+
+            .match-player {
+                flex-direction: row;
+            }
+
+            .stream-controls {
+                flex-direction: row;
+            }
+
+            .stream-controls .btn {
+                width: auto;
+            }
+
+            .toast-container {
+                bottom: 2rem;
+                left: 2rem;
+                transform: none;
+                width: auto;
+            }
+
+            .notification-permission-banner {
+                top: 80px;
+                right: 2rem;
+                left: auto;
+                max-width: 400px;
+            }
+
+            .notification-panel {
+                width: 350px;
+                left: 2rem;
+                right: auto;
+            }
+        }
+
+        /* Small phones */
+        @media (max-width: 360px) {
+            .main-title {
+                font-size: 2rem;
+            }
+
+            .title-tournament {
+                font-size: 1rem;
+            }
+
+            .stat-value {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* Prevent pull-to-refresh on mobile */
+        body {
+            overscroll-behavior-y: none;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Landing Page -->
+    <section id="landing-page" class="landing-page">
+        <div class="landing-bg"></div>
+        <div class="landing-overlay"></div>
+        
+        <div class="landing-content">
+            <div class="logo-section">
+                <div class="logo-subtitle">منصة البطولات</div>
+                <h1 class="main-title">
+                    <span class="title-efootball">eFOOTBALL</span><br>
+                    <span class="title-tournament">TOURNAMENT</span>
+                </h1>
+            </div>
+
+            <p class="landing-description">
+                انضم إلى أفضل بطولات كرة القدم الإلكترونية
+            </p>
+            <p class="landing-description sub">
+                إثارة، تحدي، و أرباح!
+            </p>
+
+            <div class="landing-buttons">
+                <button class="btn btn-primary" onclick="showRegisterModal()">
+                    <i class="fas fa-user-plus"></i>
+                    تسجيل المشاركين
+                </button>
+                <button class="btn btn-outline" onclick="showLoginModal()">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول المشرف
+                </button>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-item">
+                    <div class="stat-value">+500</div>
+                    <div class="stat-label">لاعب</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">+50</div>
+                    <div class="stat-label">بطولة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">24/7</div>
+                    <div class="stat-label">نشط</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-user-plus"></i> تسجيل مشارك جديد</h2>
+                <button class="close-btn" onclick="closeModal('register-modal')">&times;</button>
+            </div>
+            <form id="register-form" onsubmit="handleRegister(event)">
+                <div class="form-group">
+                    <label for="reg-name">الاسم الكامل</label>
+                    <input type="text" id="reg-name" required placeholder="أدخل اسمك">
+                </div>
+                <div class="form-group">
+                    <label for="reg-image">صورة الملف الشخصي</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="reg-image" accept="image/*" onchange="previewImage(this, 'reg-preview')">
+                        <div class="image-preview" id="reg-preview">
+                            <i class="fas fa-camera"></i>
+                            <span>اختر صورة</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-check"></i>
+                    إنشاء حساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-sign-in-alt"></i> تسجيل الدخول</h2>
+                <button class="close-btn" onclick="closeModal('login-modal')">&times;</button>
+            </div>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label for="login-name">الاسم</label>
+                    <input type="text" id="login-name" required placeholder="أدخل اسمك">
+                </div>
+                <div class="form-group">
+                    <label>نوع الحساب</label>
+                    <div class="account-type">
+                        <label class="radio-label">
+                            <input type="radio" name="account-type" value="user" checked onchange="togglePasswordField()">
+                            <span class="radio-custom"></span>
+                            <span>مستخدم عادي</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="account-type" value="admin" onchange="togglePasswordField()">
+                            <span class="radio-custom"></span>
+                            <span>مشرف</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group hidden" id="admin-password-group">
+                    <label for="admin-password">كلمة مرور المشرف</label>
+                    <input type="password" id="admin-password" placeholder="أدخل كلمة المرور">
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-sign-in-alt"></i>
+                    دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Comments Modal -->
+    <div id="comments-modal" class="modal">
+        <div class="modal-content" style="max-height: 80vh;">
+            <div class="modal-header">
+                <h2><i class="fas fa-comments"></i> التعليقات</h2>
+                <button class="close-btn" onclick="closeModal('comments-modal')">&times;</button>
+            </div>
+            <div id="comments-modal-list" style="max-height: 50vh; overflow-y: auto; margin-bottom: 1rem;"></div>
+            <form id="modal-comment-form" onsubmit="handleAddComment(event)">
+                <input type="hidden" id="modal-comment-post-id">
+                <div class="comment-form">
+                    <input type="text" id="modal-comment-text" class="comment-input" placeholder="اكتب تعليقك..." required>
+                    <button type="submit" class="btn-comment">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="main-app" class="main-app">
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <span class="brand-efootball">eFootball</span>
+                <span class="brand-tournament">TN</span>
+            </div>
+            <div class="nav-user">
+                <div class="notification-bell" onclick="toggleNotificationPanel()">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge hidden" id="notification-badge">0</span>
+                </div>
+                
+                <div class="user-info">
+                    <span id="user-name" class="user-name-display">اسم المستخدم</span>
+                    <img id="user-avatar" src="" alt="صورة المستخدم" class="user-avatar">
+                </div>
+                <button class="btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Notification Panel -->
+        <div class="notification-panel" id="notification-panel">
+            <div class="notification-header">
+                <h3><i class="fas fa-bell"></i> الإشعارات</h3>
+                <button class="close-btn" onclick="toggleNotificationPanel()" style="font-size: 1rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="notification-list" id="notification-list">
+                <div class="empty-state" style="padding: 2rem;">
+                    <i class="fas fa-bell-slash"></i>
+                    <p>لا توجد إشعارات</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Permission Banner -->
+        <div class="notification-permission-banner" id="notification-banner">
+            <i class="fas fa-bell"></i>
+            <div style="flex: 1;">
+                <strong>فعّل الإشعارات</strong>
+                <p style="font-size: 0.8rem; color: rgba(255,255,255,0.7);">لتلقي إشعارات فورية عند نشر منشور جديد</p>
+            </div>
+            <button onclick="requestNotificationPermission()">تفعيل</button>
+        </div>
+
+        <!-- App Container -->
+        <div class="app-container">
+            <!-- Sidebar (Admin Only) -->
+            <aside id="admin-sidebar" class="sidebar">
+                <div class="sidebar-header">
+                    <i class="fas fa-crown"></i>
+                    <span>لوحة المشرف</span>
+                </div>
+                <ul class="sidebar-menu">
+                    <li class="active" onclick="showSection('feed', this)">
+                        <i class="fas fa-home"></i>
+                        <span>الرئيسية</span>
+                    </li>
+                    <li onclick="showSection('participants', this)">
+                        <i class="fas fa-users"></i>
+                        <span>المشاركين</span>
+                    </li>
+                    <li onclick="showSection('draw', this)">
+                        <i class="fas fa-random"></i>
+                        <span>القرعة</span>
+                    </li>
+                    <li onclick="showSection('live', this)">
+                        <i class="fas fa-video"></i>
+                        <span>البث</span>
+                    </li>
+                </ul>
+            </aside>
+
+            <!-- Content Area -->
+            <main class="content-area">
+                <!-- Feed Section -->
+                <section id="feed-section" class="section active">
+                    <div class="section-header">
+                        <h2><i class="fas fa-stream"></i> المنشورات</h2>
+                        <button id="add-post-btn" class="btn btn-primary hidden" onclick="showAddPostModal()">
+                            <i class="fas fa-plus"></i>
+                            <span class="user-name-display">إضافة</span>
+                        </button>
+                    </div>
+                    
+                    <div id="empty-posts" class="empty-state">
+                        <i class="fas fa-inbox"></i>
+                        <p>لا توجد منشورات حاليا</p>
+                    </div>
+
+                    <div id="posts-container" class="posts-container"></div>
+                </section>
+
+                <!-- Participants Section (Admin Only) -->
+                <section id="participants-section" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-users"></i> المشاركين</h2>
+                        <span id="participants-count" class="badge">0</span>
+                    </div>
+                    <div id="participants-list" class="participants-grid"></div>
+                </section>
+
+                <!-- Draw Section (Admin Only) -->
+                <section id="draw-section" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-random"></i> نظام القرعة</h2>
+                    </div>
+                    
+                    <div class="draw-container">
+                        <div class="draw-box">
+                            <div class="draw-visual">
+                                <div class="draw-ball" id="draw-ball">
+                                    <i class="fas fa-futbol"></i>
+                                </div>
+                            </div>
+                            <div class="draw-controls">
+                                <button class="btn btn-draw" onclick="startDraw()" id="draw-btn">
+                                    <i class="fas fa-play"></i>
+                                    بدء القرعة
+                                </button>
+                                <button class="btn btn-reset" onclick="resetDraw()">
+                                    <i class="fas fa-redo"></i>
+                                    إعادة
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="draw-results">
+                            <h3 style="color: var(--primary-green); margin-bottom: 1rem; font-size: 1rem;">
+                                <i class="fas fa-list"></i> النتائج
+                            </h3>
+                            <div id="matches-list" class="matches-list">
+                                <div class="empty-state">
+                                    <i class="fas fa-random"></i>
+                                    <p>لم يتم إجراء القرعة بعد</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Live Stream Section (Admin Only) -->
+                <section id="live-section" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-video"></i> البث المباشر</h2>
+                    </div>
+                    
+                    <div class="stream-container">
+                        <div class="stream-header">
+                            <div class="live-badge">
+                                <div class="live-dot"></div>
+                                <span>LIVE</span>
+                            </div>
+                            <span id="stream-status" style="font-size: 0.85rem;">غير متصل</span>
+                        </div>
+                        
+                        <div class="stream-video" id="stream-video">
+                            <div class="stream-placeholder">
+                                <i class="fas fa-broadcast-tower"></i>
+                                <p>لا يوجد بث مباشر حاليا</p>
+                                <p style="font-size: 0.8rem; margin-top: 0.5rem;">أدخل رابط البث لبدء البث المباشر</p>
+                            </div>
+                        </div>
+                        
+                        <div class="stream-controls">
+                            <input type="text" id="stream-url" class="stream-input" placeholder="رابط البث (YouTube, Twitch...)">
+                            <button class="btn btn-primary" onclick="startStream()">
+                                <i class="fas fa-play"></i>
+                                بدء
+                            </button>
+                            <button class="btn btn-reset" onclick="stopStream()">
+                                <i class="fas fa-stop"></i>
+                                إيقاف
+                            </button>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <h3 style="color: var(--primary-green); margin-bottom: 0.75rem; font-size: 0.95rem;">
+                            <i class="fas fa-info-circle"></i> طريقة البث
+                        </h3>
+                        <div style="background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%); border-radius: 12px; padding: 1rem; border: 1px solid var(--glass-border);">
+                            <ol style="color: rgba(255,255,255,0.8); line-height: 1.8; padding-right: 1.25rem; font-size: 0.85rem;">
+                                <li>انشر البث على YouTube أو Twitch</li>
+                                <li>انسخ رابط البث المباشر</li>
+                                <li>ألصق الرابط في الحقل أعلاه</li>
+                                <li>اضغط على "بدء البث"</li>
+                            </ol>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Post Modal (Admin Only) -->
+    <div id="add-post-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-plus"></i> منشور جديد</h2>
+                <button class="close-btn" onclick="closeModal('add-post-modal')">&times;</button>
+            </div>
+            <form id="add-post-form" onsubmit="handleAddPost(event)">
+                <div class="form-group">
+                    <label for="post-image">صورة المنشور</label>
+                    <div class="image-upload-container">
+                        <input type="file" id="post-image" accept="image/*" required onchange="previewImage(this, 'post-preview')">
+                        <div class="image-preview" id="post-preview">
+                            <i class="fas fa-image"></i>
+                            <span>اختر صورة</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="post-caption">الوصف</label>
+                    <textarea id="post-caption" rows="3" placeholder="اكتب وصف المنشور..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">
+                    <i class="fas fa-paper-plane"></i>
+                    نشر
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script>
+        // Admin Password
+        const ADMIN_PASSWORD = 'zaki2010sdn';
+
+        // Data Storage
+        let users = JSON.parse(localStorage.getItem('efootball_users')) || [];
+        let posts = JSON.parse(localStorage.getItem('efootball_posts')) || [];
+        let matches = JSON.parse(localStorage.getItem('efootball_matches')) || [];
+        let notifications = JSON.parse(localStorage.getItem('efootball_notifications')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('efootball_currentUser')) || null;
+        let isAdmin = localStorage.getItem('efootball_isAdmin') === 'true';
+        let unreadCount = parseInt(localStorage.getItem('efootball_unreadCount')) || 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            if (currentUser) {
+                showMainApp();
+            }
+            updateNotificationBadge();
+            
+            // Check for new posts periodically
+            setInterval(checkForNewPosts, 5000);
+            
+            // Sync data across tabs
+            window.addEventListener('storage', (e) => {
+                if (e.key === 'efootball_posts') {
+                    posts = JSON.parse(e.newValue) || [];
+                    loadPosts();
+                }
+            });
+        });
+
+        // Check for new posts
+        let lastPostCount = posts.length;
+        function checkForNewPosts() {
+            if (isAdmin) return;
+            
+            const storedPosts = JSON.parse(localStorage.getItem('efootball_posts')) || [];
+            if (storedPosts.length > lastPostCount) {
+                const newPosts = storedPosts.length - lastPostCount;
+                showToast(`منشور جديد!`, 'info');
+                
+                addNotification({
+                    title: 'منشور جديد',
+                    text: `تم نشر ${newPosts} منشور من المشرف`,
+                    type: 'post'
+                });
+                
+                if (Notification.permission === 'granted') {
+                    new Notification('eFootball Tournament', {
+                        body: `تم نشر منشور جديد!`,
+                        icon: 'zaki.png'
+                    });
+                }
+                
+                posts = storedPosts;
+                loadPosts();
+                lastPostCount = storedPosts.length;
+            }
+        }
+
+        // Request notification permission
+        function requestNotificationPermission() {
+            if ('Notification' in window) {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        showToast('تم تفعيل الإشعارات!');
+                        document.getElementById('notification-banner').classList.remove('active');
+                    }
+                });
+            }
+        }
+
+        // Show notification banner
+        function showNotificationBanner() {
+            if (!isAdmin && 'Notification' in window && Notification.permission === 'default') {
+                document.getElementById('notification-banner').classList.add('active');
+            }
+        }
+
+        // Add notification
+        function addNotification(notification) {
+            notification.id = Date.now();
+            notification.createdAt = new Date().toISOString();
+            notification.read = false;
+            
+            notifications.unshift(notification);
+            if (notifications.length > 50) notifications.pop();
+            
+            localStorage.setItem('efootball_notifications', JSON.stringify(notifications));
+            
+            unreadCount++;
+            localStorage.setItem('efootball_unreadCount', unreadCount);
+            updateNotificationBadge();
+        }
+
+        // Update notification badge
+        function updateNotificationBadge() {
+            const badge = document.getElementById('notification-badge');
+            if (unreadCount > 0) {
+                badge.textContent = unreadCount > 99 ? '99+' : unreadCount;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Toggle notification panel
+        function toggleNotificationPanel() {
+            const panel = document.getElementById('notification-panel');
+            const isActive = panel.classList.toggle('active');
+            
+            if (isActive) {
+                loadNotifications();
+                unreadCount = 0;
+                localStorage.setItem('efootball_unreadCount', '0');
+                updateNotificationBadge();
+                
+                notifications.forEach(n => n.read = true);
+                localStorage.setItem('efootball_notifications', JSON.stringify(notifications));
+                loadNotifications();
+            }
+        }
+
+        // Load notifications
+        function loadNotifications() {
+            const container = document.getElementById('notification-list');
+            
+            if (notifications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 2rem;">
+                        <i class="fas fa-bell-slash"></i>
+                        <p>لا توجد إشعارات</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = notifications.map(n => `
+                <div class="notification-item ${!n.read ? 'unread' : ''}" onclick="goToPost()">
+                    <div class="notification-icon">
+                        <i class="fas fa-${n.type === 'post' ? 'newspaper' : 'bell'}"></i>
+                    </div>
+                    <div class="notification-content">
+                        <div class="notification-title">${n.title}</div>
+                        <div class="notification-text">${n.text}</div>
+                        <div class="notification-time">${formatTime(n.createdAt)}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Go to post
+        function goToPost() {
+            toggleNotificationPanel();
+            showSection('feed', document.querySelector('.sidebar-menu li'));
+        }
+
+        // Toggle Password Field
+        function togglePasswordField() {
+            const accountType = document.querySelector('input[name="account-type"]:checked').value;
+            const passwordGroup = document.getElementById('admin-password-group');
+            passwordGroup.classList.toggle('hidden', accountType !== 'admin');
+        }
+
+        // Modal Functions
+        function showRegisterModal() {
+            document.getElementById('register-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showLoginModal() {
+            document.getElementById('login-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function showAddPostModal() {
+            document.getElementById('add-post-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Image Preview
+        function previewImage(input, previewId) {
+            const preview = document.getElementById(previewId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.innerHTML = `<img src="${e.target.result}" alt="Preview">`;
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Register
+        function handleRegister(e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const imageInput = document.getElementById('reg-image');
+            
+            if (!name) {
+                showToast('الرجاء إدخال الاسم', 'error');
+                return;
+            }
+            
+            if (!imageInput.files || !imageInput.files[0]) {
+                showToast('الرجاء اختيار صورة', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                // Check if user exists
+                if (users.find(u => u.name === name)) {
+                    showToast('المستخدم موجود بالفعل', 'error');
+                    return;
+                }
+
+                const user = {
+                    id: 'user_' + Date.now(),
+                    name: name,
+                    image: e.target.result,
+                    createdAt: new Date().toISOString()
+                };
+                
+                users.push(user);
+                localStorage.setItem('efootball_users', JSON.stringify(users));
+                
+                currentUser = user;
+                isAdmin = false;
+                localStorage.setItem('efootball_currentUser', JSON.stringify(currentUser));
+                localStorage.setItem('efootball_isAdmin', 'false');
+                
+                closeModal('register-modal');
+                showMainApp();
+                showToast('تم التسجيل بنجاح!');
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        }
+
+        // Login
+        function handleLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('login-name').value.trim();
+            const accountType = document.querySelector('input[name="account-type"]:checked').value;
+            
+            if (!name) {
+                showToast('الرجاء إدخال الاسم', 'error');
+                return;
+            }
+            
+            if (accountType === 'admin') {
+                const password = document.getElementById('admin-password').value;
+                if (password !== ADMIN_PASSWORD) {
+                    showToast('كلمة المرور غير صحيحة!', 'error');
+                    return;
+                }
+                
+                currentUser = {
+                    id: 'admin_' + Date.now(),
+                    name: name,
+                    image: 'https://ui-avatars.com/api/?name=' + encodeURIComponent(name) + '&background=00ff88&color=000',
+                    isAdmin: true
+                };
+                isAdmin = true;
+            } else {
+                const user = users.find(u => u.name === name);
+                if (!user) {
+                    showToast('المستخدم غير موجود', 'error');
+                    return;
+                }
+                currentUser = user;
+                isAdmin = false;
+            }
+            
+            localStorage.setItem('efootball_currentUser', JSON.stringify(currentUser));
+            localStorage.setItem('efootball_isAdmin', isAdmin.toString());
+            
+            closeModal('login-modal');
+            showMainApp();
+            showToast(isAdmin ? 'مرحباً أيها المشرف!' : 'تم تسجيل الدخول!');
+        }
+
+        // Show Main App
+        function showMainApp() {
+            document.getElementById('landing-page').style.display = 'none';
+            document.getElementById('main-app').classList.add('active');
+            
+            document.getElementById('user-name').textContent = currentUser.name;
+            document.getElementById('user-avatar').src = currentUser.image || 'https://via.placeholder.com/150';
+            
+            const sidebar = document.getElementById('admin-sidebar');
+            const addPostBtn = document.getElementById('add-post-btn');
+            
+            if (isAdmin) {
+                sidebar.classList.add('active');
+                addPostBtn.classList.remove('hidden');
+            } else {
+                sidebar.classList.remove('active');
+                addPostBtn.classList.add('hidden');
+                showNotificationBanner();
+            }
+            
+            loadPosts();
+            loadParticipants();
+            loadMatches();
+            lastPostCount = posts.length;
+        }
+
+        // Logout
+        function logout() {
+            currentUser = null;
+            isAdmin = false;
+            localStorage.removeItem('efootball_currentUser');
+            localStorage.removeItem('efootball_isAdmin');
+            
+            document.getElementById('main-app').classList.remove('active');
+            document.getElementById('landing-page').style.display = 'flex';
+            document.getElementById('admin-sidebar').classList.remove('active');
+            document.getElementById('add-post-btn').classList.add('hidden');
+            document.getElementById('notification-banner').classList.remove('active');
+            document.getElementById('notification-panel').classList.remove('active');
+            
+            document.getElementById('login-form').reset();
+            document.getElementById('admin-password-group').classList.add('hidden');
+            
+            showToast('تم تسجيل الخروج');
+        }
+
+        // Show Section
+        function showSection(sectionName, element) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+            
+            document.getElementById(`${sectionName}-section`).classList.add('active');
+            if (element) element.classList.add('active');
+        }
+
+        // Add Post (Admin only)
+        function handleAddPost(e) {
+            e.preventDefault();
+            if (!isAdmin) {
+                showToast('فقط المشرف يمكنه النشر', 'error');
+                return;
+            }
+
+            const imageInput = document.getElementById('post-image');
+            const caption = document.getElementById('post-caption').value.trim();
+            
+            if (!imageInput.files || !imageInput.files[0]) {
+                showToast('الرجاء اختيار صورة', 'error');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const post = {
+                    id: 'post_' + Date.now(),
+                    image: e.target.result,
+                    caption: caption,
+                    author: {
+                        name: currentUser.name,
+                        image: currentUser.image
+                    },
+                    likes: 0,
+                    likedBy: [],
+                    comments: [],
+                    createdAt: new Date().toISOString()
+                };
+                
+                posts.unshift(post);
+                localStorage.setItem('efootball_posts', JSON.stringify(posts));
+                
+                closeModal('add-post-modal');
+                document.getElementById('add-post-form').reset();
+                document.getElementById('post-preview').innerHTML = '<i class="fas fa-image"></i><span>اختر صورة</span>';
+                
+                loadPosts();
+                showToast('تم نشر المنشور!');
+                lastPostCount = posts.length;
+            };
+            reader.readAsDataURL(imageInput.files[0]);
+        }
+
+        // Load Posts
+        function loadPosts() {
+            const container = document.getElementById('posts-container');
+            const emptyState = document.getElementById('empty-posts');
+            
+            posts = JSON.parse(localStorage.getItem('efootball_posts')) || [];
+            
+            if (posts.length === 0) {
+                container.innerHTML = '';
+                emptyState.style.display = 'block';
+                return;
+            }
+            
+            emptyState.style.display = 'none';
+            container.innerHTML = posts.map(post => {
+                const hasLiked = post.likedBy && post.likedBy.includes(currentUser.id);
+                const commentsCount = post.comments ? post.comments.length : 0;
+                
+                return `
+                <div class="post-card" data-post-id="${post.id}">
+                    <img src="${post.image}" alt="Post" class="post-image" loading="lazy">
+                    <div class="post-content">
+                        <div class="post-header">
+                            <img src="${post.author.image}" alt="Author" class="post-author-avatar">
+                            <div>
+                                <div class="post-author-name">${post.author.name}</div>
+                                <div class="post-time">${formatTime(post.createdAt)}</div>
+                            </div>
+                        </div>
+                        ${post.caption ? `<p class="post-caption">${escapeHtml(post.caption)}</p>` : ''}
+                        <div class="post-actions">
+                            <div class="post-action ${hasLiked ? 'liked' : ''}" onclick="likePost('${post.id}')">
+                                <i class="fas fa-heart"></i>
+                                <span>${post.likes || 0}</span>
+                            </div>
+                            <div class="post-action" onclick="showCommentsModal('${post.id}')">
+                                <i class="fas fa-comment"></i>
+                                <span>${commentsCount}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `}).join('');
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // Like Post (One per user)
+        function likePost(postId) {
+            const postIndex = posts.findIndex(p => p.id === postId);
+            if (postIndex === -1) return;
+            
+            const post = posts[postIndex];
+            if (!post.likedBy) post.likedBy = [];
+            
+            const userId = currentUser.id;
+            const hasLiked = post.likedBy.includes(userId);
+            
+            if (hasLiked) {
+                post.likedBy = post.likedBy.filter(id => id !== userId);
+                post.likes = Math.max(0, (post.likes || 0) - 1);
+                showToast('تم إلغاء الإعجاب');
+            } else {
+                post.likedBy.push(userId);
+                post.likes = (post.likes || 0) + 1;
+                showToast('تم الإعجاب!');
+            }
+            
+            localStorage.setItem('efootball_posts', JSON.stringify(posts));
+            loadPosts();
+        }
+
+        // Show Comments Modal
+        function showCommentsModal(postId) {
+            const post = posts.find(p => p.id === postId);
+            if (!post) return;
+            
+            document.getElementById('modal-comment-post-id').value = postId;
+            loadCommentsInModal(post);
+            document.getElementById('comments-modal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Load Comments in Modal
+        function loadCommentsInModal(post) {
+            const container = document.getElementById('comments-modal-list');
+            
+            if (!post.comments || post.comments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state" style="padding: 2rem;">
+                        <i class="fas fa-comments"></i>
+                        <p>لا توجد تعليقات</p>
+                        <p style="font-size: 0.8rem; margin-top: 0.5rem;">كن أول من يعلق!</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = post.comments.map(comment => `
+                <div class="comment-item">
+                    <img src="${comment.author.image}" alt="${escapeHtml(comment.author.name)}" class="comment-avatar">
+                    <div class="comment-content">
+                        <div class="comment-author">${escapeHtml(comment.author.name)}</div>
+                        <div class="comment-text">${escapeHtml(comment.text)}</div>
+                        <div class="comment-time">${formatTime(comment.createdAt)}</div>
+                    </div>
+                </div>
+            `).join('');
+            
+            setTimeout(() => {
+                container.scrollTop = container.scrollHeight;
+            }, 100);
+        }
+
+        // Add Comment
+        function handleAddComment(e) {
+            e.preventDefault();
+            const postId = document.getElementById('modal-comment-post-id').value;
+            const text = document.getElementById('modal-comment-text').value.trim();
+            
+            if (!text) return;
+            
+            const postIndex = posts.findIndex(p => p.id === postId);
+            if (postIndex === -1) return;
+            
+            if (!posts[postIndex].comments) {
+                posts[postIndex].comments = [];
+            }
+            
+            const comment = {
+                id: 'comment_' + Date.now(),
+                author: {
+                    name: currentUser.name,
+                    image: currentUser.image
+                },
+                text: text,
+                createdAt: new Date().toISOString()
+            };
+            
+            posts[postIndex].comments.push(comment);
+            localStorage.setItem('efootball_posts', JSON.stringify(posts));
+            
+            document.getElementById('modal-comment-text').value = '';
+            loadCommentsInModal(posts[postIndex]);
+            loadPosts();
+            showToast('تم إضافة التعليق!');
+        }
+
+        // Load Participants
+        function loadParticipants() {
+            const container = document.getElementById('participants-list');
+            const count = document.getElementById('participants-count');
+            
+            users = JSON.parse(localStorage.getItem('efootball_users')) || [];
+            count.textContent = users.length;
+            
+            if (users.length === 0) {
+                container.innerHTML = '<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-users"></i><p>لا يوجد مشاركين</p></div>';
+                return;
+            }
+            
+            container.innerHTML = users.map(user => `
+                <div class="participant-card">
+                    <img src="${user.image}" alt="${escapeHtml(user.name)}" loading="lazy">
+                    <h4>${escapeHtml(user.name)}</h4>
+                    <span>مشارك</span>
+                </div>
+            `).join('');
+        }
+
+        // Draw System
+        function startDraw() {
+            users = JSON.parse(localStorage.getItem('efootball_users')) || [];
+            
+            if (users.length < 2) {
+                showToast('يجب أن يكون هناك مشاركين على الأقل', 'error');
+                return;
+            }
+            
+            const ball = document.getElementById('draw-ball');
+            const btn = document.getElementById('draw-btn');
+            
+            ball.classList.add('spinning');
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                ball.classList.remove('spinning');
+                btn.disabled = false;
+                
+                const shuffled = [...users].sort(() => Math.random() - 0.5);
+                matches = [];
+                
+                for (let i = 0; i < shuffled.length - 1; i += 2) {
+                    matches.push({
+                        id: 'match_' + Date.now() + i,
+                        player1: shuffled[i],
+                        player2: shuffled[i + 1]
+                    });
+                }
+                
+                // If odd number, last one gets bye
+                if (shuffled.length % 2 !== 0) {
+                    matches.push({
+                        id: 'match_' + Date.now() + '_bye',
+                        player1: shuffled[shuffled.length - 1],
+                        player2: { name: 'راحة (Bye)', image: 'https://ui-avatars.com/api/?name=Bye&background=666&color=fff' }
+                    });
+                }
+                
+                localStorage.setItem('efootball_matches', JSON.stringify(matches));
+                loadMatches();
+                showToast('تم إجراء القرعة بنجاح!');
+            }, 2000);
+        }
+
+        function resetDraw() {
+            matches = [];
+            localStorage.setItem('efootball_matches', JSON.stringify(matches));
+            loadMatches();
+            showToast('تم إعادة تعيين القرعة');
+        }
+
+        function loadMatches() {
+            const container = document.getElementById('matches-list');
+            matches = JSON.parse(localStorage.getItem('efootball_matches')) || [];
+            
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-random"></i>
+                        <p>لم يتم إجراء القرعة بعد</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = matches.map((match, index) => `
+                <div class="match-card">
+                    <div class="match-players">
+                        <div class="match-player">
+                            <img src="${match.player1.image}" alt="${escapeHtml(match.player1.name)}">
+                            <span>${escapeHtml(match.player1.name)}</span>
+                        </div>
+                        <span class="vs">VS</span>
+                        <div class="match-player">
+                            <img src="${match.player2.image}" alt="${escapeHtml(match.player2.name)}">
+                            <span>${escapeHtml(match.player2.name)}</span>
+                        </div>
+                    </div>
+                    <span class="badge">#${index + 1}</span>
+                </div>
+            `).join('');
+        }
+
+        // Live Stream
+        function startStream() {
+            const url = document.getElementById('stream-url').value.trim();
+            const videoContainer = document.getElementById('stream-video');
+            const status = document.getElementById('stream-status');
+            
+            if (!url) {
+                showToast('الرجاء إدخال رابط البث', 'error');
+                return;
+            }
+            
+            let embedUrl = url;
+            
+            // YouTube
+            if (url.includes('youtube.com') || url.includes('youtu.be')) {
+                const videoId = url.match(/(?:youtube\.com\/(?:watch\?v=|live\/)|youtu\.be\/)([^&\s?]+)/);
+                if (videoId) {
+                    embedUrl = `https://www.youtube.com/embed/${videoId[1]}?autoplay=1&mute=1`;
+                }
+            }
+            // Twitch
+            else if (url.includes('twitch.tv')) {
+                const channel = url.match(/twitch\.tv\/(\w+)/);
+                if (channel) {
+                    embedUrl = `https://player.twitch.tv/?channel=${channel[1]}&parent=${window.location.hostname}&autoplay=true&muted=true`;
+                }
+            }
+            
+            videoContainer.innerHTML = `<iframe src="${embedUrl}" frameborder="0" allowfullscreen allow="autoplay; encrypted-media" sandbox="allow-scripts allow-same-origin allow-presentation"></iframe>`;
+            status.textContent = 'متصل';
+            status.style.color = '#00ff88';
+            
+            showToast('تم بدء البث!');
+        }
+
+        function stopStream() {
+            const videoContainer = document.getElementById('stream-video');
+            const status = document.getElementById('stream-status');
+            
+            videoContainer.innerHTML = `
+                <div class="stream-placeholder">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <p>لا يوجد بث مباشر حاليا</p>
+                    <p style="font-size: 0.8rem; margin-top: 0.5rem;">أدخل رابط البث لبدء البث المباشر</p>
+                </div>
+            `;
+            
+            status.textContent = 'غير متصل';
+            status.style.color = 'rgba(255,255,255,0.6)';
+            document.getElementById('stream-url').value = '';
+            
+            showToast('تم إيقاف البث');
+        }
+
+        // Format Time
+        function formatTime(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diff = Math.floor((now - date) / 1000);
+            
+            if (diff < 60) return 'الآن';
+            if (diff < 3600) return `منذ ${Math.floor(diff / 60)} دقيقة`;
+            if (diff < 86400) return `منذ ${Math.floor(diff / 3600)} ساعة`;
+            if (diff < 604800) return `منذ ${Math.floor(diff / 86400)} يوم`;
+            return date.toLocaleDateString('ar-SA');
+        }
+
+        // Toast
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            const colors = {
+                success: '#00ff88',
+                error: '#ff4444',
+                info: '#00d4ff'
+            };
+            
+            toast.style.borderRightColor = colors[type] || colors.success;
+            toast.textContent = message;
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(20px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+
+        // Close modals on outside click
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                closeModal(event.target.id);
+            }
+        }
+
+        // Handle back button on mobile
+        window.addEventListener('popstate', function(e) {
+            const activeModal = document.querySelector('.modal.active');
+            if (activeModal) {
+                e.preventDefault();
+                closeModal(activeModal.id);
+            }
+        });
+    </script>
+</body>
+</html>
